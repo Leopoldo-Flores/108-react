@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run component teaching lab",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"react-class-demo",
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5175"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

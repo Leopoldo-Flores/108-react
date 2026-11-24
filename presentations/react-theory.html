@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="An instructor-led React foundations presentation with diagrams, examples, and speaker notes.">
+    <title>React Foundations | Classroom Presentation</title>
+    <style>
+        :root {
+            --paper: #f4f6f4;
+            --ink: #172722;
+            --muted: #586860;
+            --green: #126448;
+            --cyan: #08778a;
+            --red: #b43738;
+            --line: #ced8d1;
+            --code: #162b27;
+            --accent: #d8f36a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+        }
+
+        button,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--cyan);
+            outline-offset: 4px;
+        }
+
+        .masthead {
+            height: 76px;
+            padding: 0 4vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .identity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .identity svg {
+            width: 36px;
+            height: 36px;
+            color: var(--cyan);
+        }
+
+        .edition {
+            color: var(--muted);
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .tools {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            display: inline-grid;
+            place-items: center;
+            color: var(--ink);
+            background: transparent;
+        }
+
+        .icon-button:hover {
+            background: #e4ebe6;
+            border-color: var(--line);
+        }
+
+        .icon-button[aria-pressed="true"] {
+            background: #d9eadd;
+            border-color: var(--green);
+        }
+
+        .icon-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        main {
+            padding: 36px 6vw 28px;
+            max-width: 1600px;
+            margin: auto;
+            min-height: calc(100dvh - 156px);
+        }
+
+        .slide {
+            animation: enter .25s ease-out;
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--green);
+            font: 700 12px monospace;
+            text-transform: uppercase;
+            margin: 0 0 18px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 3px;
+            background: var(--green);
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 54px;
+            line-height: 1.08;
+            font-weight: 400;
+            margin: 0 0 20px;
+            max-width: 1100px;
+            letter-spacing: 0;
+        }
+
+        .lead {
+            font-size: 21px;
+            line-height: 1.5;
+            color: var(--muted);
+            margin: 0 0 28px;
+            max-width: 950px;
+        }
+
+        h2 {
+            font-size: 20px;
+            line-height: 1.35;
+            margin: 0 0 14px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.55;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        ul,
+        ol {
+            padding-left: 24px;
+            margin: 0;
+        }
+
+        li+li {
+            margin-top: 12px;
+        }
+
+        strong {
+            font-weight: 700;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .columns>div {
+            min-width: 0;
+        }
+
+        .columns.equal {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .rule {
+            border-top: 1px solid var(--line);
+            padding-top: 22px;
+        }
+
+        .callout {
+            border-left: 4px solid var(--green);
+            padding: 12px 20px;
+            background: #e6eee8;
+            margin-top: 26px;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .warning {
+            border-color: var(--red);
+            background: #f7e9e6;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: .85em;
+            color: var(--green);
+            overflow-wrap: anywhere;
+        }
+
+        pre {
+            margin: 0;
+            padding: 24px;
+            background: var(--code);
+            color: #f1f8f2;
+            border-radius: 6px;
+            overflow: auto;
+            font: 15px/1.65 "SFMono-Regular", Consolas, monospace;
+            tab-size: 2;
+        }
+
+        pre code {
+            font: inherit;
+            color: inherit;
+            overflow-wrap: normal;
+        }
+
+        .code-label {
+            font: 12px monospace;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .flow {
+            display: flex;
+            align-items: stretch;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .flow-step {
+            flex: 1;
+            border-top: 3px solid var(--green);
+            background: #e7eee9;
+            padding: 20px 16px;
+            min-width: 0;
+        }
+
+        .flow-step b {
+            display: block;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .flow-step span {
+            font-size: 16px;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            color: var(--green);
+            font-size: 25px;
+        }
+
+        .tree {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 360px;
+        }
+
+        .tree text {
+            font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+            fill: var(--ink);
+            font-size: 17px;
+        }
+
+        .tree rect {
+            fill: #e1ece5;
+            stroke: #a1b9ab;
+            rx: 5;
+        }
+
+        .tree path {
+            stroke: #789889;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .tree .root {
+            fill: #d8f36a;
+        }
+
+        .formula {
+            font-family: Georgia, serif;
+            font-size: 40px;
+            padding: 28px 0;
+            border-block: 1px solid var(--line);
+            margin: 20px 0;
+        }
+
+        .term-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 17px;
+        }
+
+        .term-table th,
+        .term-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .term-table th {
+            color: var(--green);
+        }
+
+        .demo {
+            padding: 22px;
+            border: 1px solid #a1b9ab;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .counter {
+            font: 64px/1 Georgia, serif;
+            margin: 18px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .command {
+            border: 0;
+            border-radius: 4px;
+            background: var(--green);
+            color: white;
+            padding: 11px 18px;
+            font-weight: 600;
+            min-height: 44px;
+        }
+
+        .command.secondary {
+            background: #e7eee9;
+            color: var(--green);
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .demo-status {
+            font: 14px/1.6 monospace;
+            color: var(--muted);
+            margin-top: 14px;
+        }
+
+        .dom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            font: 16px monospace;
+        }
+
+        .dom-row.changed {
+            background: #eaf4c6;
+        }
+
+        .question {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin: 28px 0 16px;
+        }
+
+        details {
+            border-top: 1px solid var(--line);
+            padding: 16px 0;
+        }
+
+        summary {
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        details p {
+            margin: 14px 0 0;
+        }
+
+        .chapter-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 40px;
+        }
+
+        .chapter {
+            padding: 18px 0;
+            border-top: 1px solid var(--line);
+            display: flex;
+            gap: 20px;
+        }
+
+        .chapter b {
+            color: var(--green);
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        .chapter span {
+            font-size: 20px;
+        }
+
+        .notes {
+            max-width: 1408px;
+            margin: 0 auto 26px;
+            padding: 18px 24px;
+            background: #fff8d6;
+            border-left: 4px solid #9f8016;
+        }
+
+        .notes h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .notes p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .footer {
+            min-height: 80px;
+            padding: 14px 4vw;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .slide-name {
+            color: var(--muted);
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .page-number {
+            font: 14px monospace;
+            min-width: 68px;
+            text-align: center;
+        }
+
+        .progress {
+            height: 3px;
+            background: #dce4de;
+        }
+
+        .progress div {
+            height: 100%;
+            background: var(--green);
+            transition: width .2s;
+        }
+
+        dialog {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--paper);
+            color: var(--ink);
+            padding: 24px;
+            width: min(900px, 92vw);
+            max-height: 85dvh;
+        }
+
+        dialog::backdrop {
+            background: #132b2499;
+        }
+
+        .dialog-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dialog-heading h2 {
+            margin: 0;
+        }
+
+        .slide-index {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .slide-index button {
+            display: flex;
+            gap: 12px;
+            text-align: left;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: #fff;
+            padding: 12px;
+            font-size: 14px;
+            color: var(--ink);
+        }
+
+        .slide-index button b {
+            font-family: monospace;
+            color: var(--green);
+        }
+
+        .slide-index button[aria-current="true"] {
+            border-color: var(--green);
+            background: #e6eee8;
+        }
+
+        a {
+            color: var(--cyan);
+            text-underline-offset: 4px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #print-deck {
+            display: none;
+        }
+
+        @media (min-width: 1600px) {
+            main {
+                padding-inline: 96px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 42px;
+            }
+
+            .columns,
+            .columns.equal {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+
+            main {
+                padding: 28px 6vw;
+            }
+
+            .lead {
+                font-size: 19px;
+            }
+
+            .flow {
+                flex-wrap: wrap;
+            }
+
+            .flow-step {
+                flex-basis: 25%;
+            }
+
+            .edition {
+                display: none;
+            }
+
+            .notes {
+                margin-inline: 6vw;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .masthead {
+                padding-inline: 16px;
+                height: 68px;
+                gap: 8px;
+            }
+
+            .identity {
+                font-size: 12px;
+                gap: 6px;
+            }
+
+            .identity svg {
+                width: 26px;
+                height: 26px;
+            }
+
+            .icon-button {
+                width: 36px;
+                height: 40px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .lead {
+                font-size: 18px;
+            }
+
+            pre {
+                font-size: 12px;
+                padding: 16px;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                display: none;
+            }
+
+            .formula {
+                font-size: 28px;
+            }
+
+            .chapter-list,
+            .slide-index {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                gap: 8px;
+                padding-inline: 16px;
+            }
+
+            .slide-name {
+                font-size: 11px;
+            }
+
+            .term-table {
+                font-size: 14px;
+            }
+
+            .term-table th,
+            .term-table td {
+                padding: 10px 6px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slide {
+                animation: none;
+            }
+
+            .progress div {
+                transition: none;
+            }
+        }
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 12mm;
+            }
+
+            body {
+                background: white;
+            }
+
+            .masthead,
+            main,
+            .notes,
+            .footer,
+            .progress,
+            dialog {
+                display: none !important;
+            }
+
+            #print-deck {
+                display: block;
+            }
+
+            #print-deck .slide {
+                break-after: page;
+                animation: none;
+                padding: 0;
+            }
+
+            #print-deck .slide:last-child {
+                break-after: auto;
+            }
+
+            h1 {
+                font-size: 32px;
+                margin-bottom: 12px;
+            }
+
+            .lead {
+                font-size: 16px;
+                margin-bottom: 18px;
+            }
+
+            p,
+            li {
+                font-size: 13px;
+            }
+
+            pre {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                font-size: 10px;
+                background: #edf2ee;
+                color: #172722;
+                padding: 14px;
+            }
+
+            .columns,
+            .columns.equal {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .callout {
+                font-size: 13px;
+                margin-top: 16px;
+            }
+
+            .tree {
+                max-height: 240px;
+            }
+
+            .command {
+                display: none;
+            }
+
+            details>p {
+                display: block;
+            }
+
+            .flow-step span,
+            .term-table,
+            .chapter span {
+                font-size: 13px;
+            }
+
+            .question {
+                font-size: 21px;
+                margin: 14px 0 8px;
+            }
+
+            details {
+                padding: 8px 0;
+            }
+
+            details p {
+                margin-top: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="masthead">
+        <div class="identity">
+            <svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+                <ellipse rx="11" ry="4.2" />
+                <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+                <circle r="1.7" fill="currentColor" stroke="none" />
+            </svg>
+            <span>REACT / FOUNDATIONS</span>
+        </div>
+        <span class="edition">FSDI &middot; THEORY LAB</span>
+        <nav class="tools" aria-label="Presentation tools">
+            <button class="icon-button" id="overview" title="Slide overview" aria-label="Slide overview"><svg
+                    viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg></button>
+            <button class="icon-button" id="notes-toggle" title="Instructor notes" aria-label="Instructor notes"
+                aria-pressed="false" aria-controls="notes"><svg viewBox="0 0 24 24">
+                    <path d="M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v16h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z" />
+                </svg></button>
+            <button class="icon-button" id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg
+                    viewBox="0 0 24 24">
+                    <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+                </svg></button>
+            <button class="icon-button" id="print" title="Print all slides or save as PDF"
+                aria-label="Print all slides or save as PDF"><svg viewBox="0 0 24 24">
+                    <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                    <path d="M18 12h.01" />
+                </svg></button>
+        </nav>
+    </header>
+    <main id="stage" aria-label="Current slide"></main>
+    <aside class="notes" id="notes" hidden>
+        <h2>Instructor Notes</h2>
+        <p id="notes-content"></p>
+    </aside>
+    <footer class="footer">
+        <span class="slide-name" id="slide-name"></span>
+        <button class="icon-button" id="previous" title="Previous slide (Left arrow)" aria-label="Previous slide"><svg
+                viewBox="0 0 24 24">
+                <path d="m15 18-6-6 6-6" />
+            </svg></button>
+        <span class="page-number" id="page-number" aria-live="polite" aria-atomic="true"></span>
+        <button class="icon-button" id="next" title="Next slide (Right arrow)" aria-label="Next slide"><svg
+                viewBox="0 0 24 24">
+                <path d="m9 18 6-6-6-6" />
+            </svg></button>
+    </footer>
+    <div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuenow="1"
+        id="progress">
+        <div id="progress-fill"></div>
+    </div>
+    <dialog id="overview-dialog" aria-labelledby="overview-title">
+        <div class="dialog-heading">
+            <h2 id="overview-title">React Foundations</h2><button class="icon-button" id="close-overview"
+                title="Close overview" aria-label="Close overview"><svg viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                </svg></button>
+        </div>
+        <div class="slide-index" id="slide-index"></div>
+    </dialog>
+    <div id="print-deck"></div>
+    <noscript>
+        <p>This presentation needs JavaScript enabled to display the slides.</p>
+    </noscript>
+    <script>
+        const escapeHTML = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+        const code = (source, label = 'JavaScript / JSX') => `<div><div class="code-label">${label}</div><pre><code>${escapeHTML(source)}</code></pre></div>`;
+        const callout = (text, warning = false) => `<div class="callout${warning ? ' warning' : ''}">${text}</div>`;
+        const columns = (left, right) => `<div class="columns"><div>${left}</div><div>${right}</div></div>`;
+        const flow = steps => `<div class="flow">${steps.map(([title, text], index) => `${index ? '<span class="flow-arrow" aria-hidden="true">&rarr;</span>' : ''}<div class="flow-step"><b>${title}</b><span>${text}</span></div>`).join('')}</div>`;
+        const question = (prompt, answer) => `<p class="question">${prompt}</p><details><summary>Discuss &amp; reveal</summary><p>${answer}</p></details>`;
+        const tree = (root, middle, leaves) => `<svg class="tree" viewBox="0 0 600 310" role="img" aria-label="${root} contains ${middle}, which contains ${leaves.join(' and ')}"><path d="M300 65v45m0 55v40M145 205h310M145 205v30m310-30v30"/><rect class="root" x="205" y="15" width="190" height="50"/><text x="300" y="46" text-anchor="middle">${root}</text><rect x="205" y="110" width="190" height="55"/><text x="300" y="143" text-anchor="middle">${middle}</text><rect x="40" y="235" width="210" height="55"/><text x="145" y="269" text-anchor="middle">${leaves[0]}</text><rect x="350" y="235" width="210" height="55"/><text x="455" y="269" text-anchor="middle">${leaves[1]}</text></svg>`;
+        const slides = [
+            {
+                section: '01 / The mental model', title: 'React Foundations',
+                lead: 'From browser nodes to components, state, and a task manager.',
+                body: columns(`<div class="formula">UI = f(data)</div><p>Describe the interface for the current data. React coordinates updates when that data changes.</p><p class="rule">One small question throughout:<br><strong>What changes when a task becomes complete?</strong></p>`, tree('App', 'TaskList', ['TaskItem: active', 'TaskItem: complete'])),
+                notes: 'Opening, 3 minutes. Ask students which parts of a task manager change after checking a task: checkbox, title styling, remaining count, and possibly the filtered list. The formula is a mental model, not literal React syntax.'
+            },
+            {
+                section: '01 / The mental model', title: 'Our route through React',
+                lead: 'Understand the rendering model before building the interactions.',
+                body: `<div class="chapter-list">${[['01', 'DOM, virtual DOM, and rendering'], ['02', 'Vite, createRoot, and StrictMode'], ['03', 'Components, JSX, and props'], ['04', 'State, snapshots, and events'], ['05', 'Lists, keys, and immutable updates'], ['06', 'Shared state and the task manager']].map(([number, title]) => `<div class="chapter"><b>${number}</b><span>${title}</span></div>`).join('')}</div>${callout('React describes UI. React DOM connects it to the browser. Vite runs the development tools.')}`,
+                notes: '2 minutes. Use this deck for approximately 60-75 minutes of theory and discussion, distributed around the live-coding exercises in docs/class-guides/CLASS_GUIDE.md. It is not an additional two-hour coding workshop. Pause after props for the course example and after task architecture for Section 4.'
+            },
+            {
+                section: '01 / Browser foundations', title: 'The DOM is the browser’s tree',
+                lead: 'The Document Object Model represents an HTML document as objects and nodes.',
+                body: columns(tree('document', 'main', ['h1', 'button']), `<ul><li>Elements, text, and attributes form a tree.</li><li>JavaScript can read and change those nodes.</li><li>The browser uses DOM and CSS information to calculate layout and paint pixels.</li></ul>${code("const button = document.querySelector('button');\nbutton.textContent = 'Completed';", 'Direct DOM manipulation')}`),
+                notes: '3 minutes. Inspect an element in browser developer tools. Distinguish the HTML source from the current live DOM. A DOM update and a screen paint are different stages; not every mutation requires the same layout work.'
+            },
+            {
+                section: '01 / Declarative UI', title: 'Describe the result, not every edit',
+                lead: 'Imperative code tells the browser how to change. Declarative code describes the desired state.',
+                body: columns(`${code("button.textContent = 'Completed';\nbutton.disabled = true;\ncountNode.textContent = '0 remaining';", 'Imperative: coordinate separate mutations')}`, `${code("return (\n  <button disabled={completed}>\n    {completed ? 'Completed' : 'Complete'}\n  </button>\n);", 'Declarative: describe UI from data')}`) + callout('Declarative does not mean “no JavaScript.” It means the UI is expressed in terms of data.'),
+                notes: '2 minutes. Ask what happens if imperative code updates the button but forgets the count. React does not solve incorrect application logic; it gives a consistent way to derive the view from data.'
+            },
+            {
+                section: '01 / Virtual DOM', title: 'A description before a DOM update',
+                lead: '“Virtual DOM” is shorthand for an in-memory representation of the intended UI.',
+                body: columns(`<ul><li>JSX produces React element descriptions, not browser nodes.</li><li>React tracks a component tree and its state.</li><li>Reconciliation matches the new description with the previous tree.</li><li>The commit phase applies necessary DOM changes.</li></ul>`, `${code("<h1>Task Manager</h1>\n\n// Conceptual element description:\n{\n  type: 'h1',\n  props: { children: 'Task Manager' }\n}", 'Illustration, not React’s full internal structure')}`) + callout('The virtual DOM is not a second browser DOM, and it does not guarantee that React is always faster.', true),
+                notes: '3 minutes. Avoid teaching the virtual DOM as a full cloned DOM or a universal performance trick. React uses internal structures such as Fibers; this simplified element object is only a mental model. The key benefit here is predictable declarative composition.'
+            },
+            {
+                section: '01 / Update lifecycle', title: 'Trigger. Render. Commit.',
+                lead: 'Rendering a component is not the same thing as modifying the DOM.',
+                body: flow([['Trigger', 'Initial root.render() or a queued state update.'], ['Render', 'React calls components to calculate the next UI.'], ['Commit', 'React applies necessary changes to browser nodes.'], ['Paint', 'The browser displays the result.']]) + `<ul><li>A component may render again even when its DOM output stays the same.</li><li>Keep rendering pure: calculate JSX without changing external systems.</li></ul>` + callout('React can restart or discard render work. Side effects do not belong in the component’s render body.'),
+                notes: '3 minutes. Use a counter example: clicking triggers the setter, React calculates the new text, the commit changes the text node, and the browser paints. Parent rendering can also cause children to render; state is not the only reason a component function runs.'
+            },
+            {
+                section: '01 / Reconciliation experiment', title: 'What actually changes?',
+                lead: 'A conceptual model: changing one task does not require replacing the entire page.',
+                body: columns(`<ul><li>The heading still has the same type and position.</li><li>The same task ID preserves row identity.</li><li>The completed property changes the checkbox and title styling.</li><li>The remaining count changes too.</li></ul>${callout('This visualization is plain JavaScript illustrating React’s model, not an instrumented React renderer.')}`, `<div class="demo"><h2>Task Manager</h2><div class="dom-row"><span>Heading</span><span>unchanged</span></div><div class="dom-row" data-dom-task><span>Task status</span><span data-dom-state>active</span></div><div class="dom-row" data-dom-count><span>Remaining</span><span data-dom-remaining>1</span></div><div class="demo-controls" style="margin-top:18px"><button class="command" data-action="dom-toggle">Toggle completion</button></div><p class="demo-status" data-dom-message role="status">Initial UI: one active task.</p></div>`),
+                notes: '3 minutes. Toggle the visualization. Ask students to name unchanged versus changed outputs. Exact DOM work depends on the actual rendered elements; this is a conceptual demonstration. Reconciliation uses type, position, and keys rather than a magical comparison of every property in arbitrary objects.'
+            },
+            {
+                section: '02 / Project setup', title: 'React and Vite have different jobs',
+                lead: 'React is the UI library. Vite serves source during development and bundles the production build.',
+                body: columns(`${code('npm create vite@latest react-class-demo -- --template react\ncd react-class-demo\nnpm install\nnpm run dev', 'Terminal')}`, `<table class="term-table"><tr><th>File</th><th>Role</th></tr><tr><td>index.html</td><td>Root container and entry module</td></tr><tr><td>src/main.jsx</td><td>Mounts the React application</td></tr><tr><td>src/App.jsx</td><td>Application component</td></tr><tr><td>src/index.css</td><td>Global styles</td></tr><tr><td>package.json</td><td>Dependencies and npm scripts</td></tr></table>`),
+                notes: '2 minutes. Relate this slide to Part 1 of the guide. Use a current supported Node LTS satisfying Vite requirements. Hot reload is a tooling feature, not the same operation as a state-driven React update. Build compiles, lint checks rules, and neither proves behavior.'
+            },
+            {
+                section: '02 / Mounting React', title: 'createRoot connects React to the DOM',
+                lead: 'One browser container becomes the host for your React application.',
+                body: columns(`${code("import { createRoot } from 'react-dom/client';\nimport App from './App.jsx';\n\nconst container = document.getElementById('root');\nconst root = createRoot(container);\nroot.render(<App />);", 'src/main.jsx: expanded for explanation')}`, `<ol><li><code>getElementById</code> finds an existing DOM element.</li><li><code>createRoot</code> creates a React root associated with that container.</li><li><code>root.render</code> requests the initial component tree.</li></ol>${code('<div id="root"></div>', 'index.html')}`) + callout('Create the root once in this app’s entry point. State setters handle later updates; do not recreate the root on every click.'),
+                notes: '3 minutes. Connect directly to the selected createRoot in main.jsx. The root container must exist and must not be null. render does not return the DOM tree. For existing server-rendered React HTML, hydrateRoot is the related API, not createRoot. That is outside today’s client-only Vite app.'
+            },
+            {
+                section: '02 / Development checks', title: 'StrictMode helps expose impure code',
+                lead: 'Extra development checks are deliberate, not duplicate user actions.',
+                body: columns(`${code("import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport './index.css';\nimport App from './App.jsx';\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <App />\n  </StrictMode>,\n);", 'Your Vite entry point')}`, `<ul><li>StrictMode adds development-only checks.</li><li>Component functions and state updaters can run extra times to expose impurities.</li><li>Effects get an extra setup/cleanup cycle where applicable.</li><li>An ordinary click handler is not intentionally called twice.</li></ul>`) + callout('Do not remove StrictMode just to hide duplicate logs. Check whether rendering or an updater mutates data.', true),
+                notes: '2 minutes. Explain why console.log in a component may appear twice during development. Distinguish render logs from event handler logs. StrictMode does not add a visible DOM wrapper. Checks do not run this way in production.'
+            },
+            {
+                section: '03 / Components', title: 'A component is a unit of UI',
+                lead: 'Function components compose into a tree; each instance can have its own state.',
+                body: columns(`${code("function CourseCard() {\n  return (\n    <section>\n      <h2>React</h2>\n      <p>Practice components.</p>\n    </section>\n  );\n}\n\nexport default function App() {\n  return <CourseCard />;\n}")}`, `<ul><li>Use a capitalized name: <code>CourseCard</code>.</li><li>Compose with JSX: <code>&lt;CourseCard /&gt;</code>.</li><li>Define components at module level, not inside another component.</li><li>Split by responsibility, not by every HTML tag.</li></ul>`) + question('Is every component a DOM element?', 'No. A component can return several elements through a fragment, another component, text, or null. Component boundaries do not necessarily add DOM wrappers.'),
+                notes: '2 minutes. A component generally returns React-renderable output; returning JSX is the beginner example, not the only valid output. Nested component definitions can create a new component type each render and reset state.'
+            },
+            {
+                section: '03 / JSX', title: 'JSX is JavaScript syntax for UI',
+                lead: 'It resembles HTML, but its rules and expression boundaries matter.',
+                body: columns(`${code("const title = 'React';\n\nreturn (\n  <>\n    <h1 className=\"course-title\">{title}</h1>\n    <label htmlFor=\"course\">Course</label>\n    <input id=\"course\" />\n  </>\n);")}`, `<ul><li>Use one parent or a fragment: <code>&lt;&gt;...&lt;/&gt;</code>.</li><li>Close tags, including <code>&lt;input /&gt;</code>.</li><li>Use <code>className</code> and <code>htmlFor</code>.</li><li>Braces contain expressions, not <code>if</code> statements.</li><li>Interpolated strings are displayed as text, not parsed as HTML.</li></ul>`) + callout('The toolchain transforms JSX into React element creation calls. JSX itself does not create browser DOM nodes.'),
+                notes: '2 minutes. Ask students to identify JavaScript versus markup in the snippet. Fragments group output without adding a DOM element. Do not introduce raw HTML injection; ordinary text interpolation is the appropriate approach for task titles.'
+            },
+            {
+                section: '03 / Props', title: 'Props are read-only inputs',
+                lead: 'One component implementation, different data for each instance.',
+                body: columns(`${code("function CourseCard({ title, description }) {\n  return (\n    <section>\n      <h2>{title}</h2>\n      <p>{description}</p>\n    </section>\n  );\n}\n\n<CourseCard\n  title=\"React\"\n  description=\"Build interfaces.\"\n/>")}`, `<ul><li>The parent supplies values.</li><li>The child reads them through its parameter.</li><li>Props can include strings, objects, functions, and other renderable content.</li><li>Do not mutate props or objects received through props.</li></ul>`) + question('How can a child ask to change parent data?', 'The parent passes a callback. The child calls it with the relevant information; the parent decides how to update its state.'),
+                notes: '3 minutes. Draw App to CourseCard arrows. Props are not permanently fixed: parents may pass different props on later renders. Read-only means the child must not mutate them. Pause here for the reusable course cards in Part 3.'
+            },
+            {
+                section: '04 / State', title: 'useState gives a component memory',
+                lead: 'A state value survives renders. Its setter schedules an update.',
+                body: columns(`${code("import { useState } from 'react';\n\nfunction CourseCard() {\n  const [sessions, setSessions] = useState(0);\n\n  return (\n    <button onClick={() => {\n      setSessions(previous => previous + 1);\n    }}>\n      Practice sessions: {sessions}\n    </button>\n  );\n}")}`, `<ul><li><code>sessions</code>: the current render’s value.</li><li><code>setSessions</code>: queues the next value.</li><li><code>0</code>: initial state.</li><li>A regular variable assignment does not request a React update.</li><li>Separate component instances can keep independent state.</li></ul>`),
+                notes: '3 minutes. Explain array destructuring without treating the names as reserved keywords. State is associated with a component’s identity and position in the tree, not stored in a local variable between function calls. Initial state is used for initialization, not reset on each render.'
+            },
+            {
+                section: '04 / State snapshots', title: 'A setter does not rewrite this render',
+                lead: 'Event handlers see the state snapshot captured by their render.',
+                body: columns(`${code("function handleClick() {\n  setCount(count + 1);\n  setCount(count + 1);\n  setCount(count + 1);\n  console.log(count);\n}", 'Assume count is 0 for this render')}`, `${question('What is logged, and what count appears next?', 'It logs 0. All three calls request the replacement value 1, so the next count is 1, not 3.')}${code("setCount(previous => previous + 1);\nsetCount(previous => previous + 1);\nsetCount(previous => previous + 1);", 'Queued updater functions: next count is 3')}`) + callout('React batches updates in event handlers. Use pure updater functions when next state depends on previous state.'),
+                notes: '3 minutes. Let students predict before revealing. Each updater receives the result of the previous queued update. This is about captured values and React’s update queue, not “state is just async.” Do not put API calls or random ID generation inside updater functions.'
+            },
+            {
+                section: '04 / State experiment', title: 'Replacement versus updater functions',
+                lead: 'Predict the next value before trying each three-update button.',
+                body: columns(`${code("// All read the same captured count:\nsetCount(count + 1); // three times\n\n// Each reads the previous queued result:\nsetCount(previous => previous + 1); // three times")}${callout('This is a JavaScript simulation of the queue model. The runnable React example is in the class guide.')}`, `<div class="demo"><h2>State queue model</h2><div class="counter" data-counter role="status">0</div><div class="demo-controls"><button class="command secondary" data-action="replace">3 replacements</button><button class="command" data-action="update">3 updaters</button><button class="command secondary" data-action="reset">Reset</button></div><p class="demo-status" data-counter-message>Initial state: 0.</p></div>`),
+                notes: '3 minutes. Reset between experiments. Replacements add one to the displayed starting value; updaters add three. Ask why clicking the replacement button a second time still advances by one: that new event uses the new snapshot.'
+            },
+            {
+                section: '04 / Hook rules', title: 'Hooks need a consistent call order',
+                lead: 'Call useState at the top level of a component or a custom Hook.',
+                body: columns(`${code("function TaskManager() {\n  const [tasks, setTasks] = useState([]);\n  const [filter, setFilter] = useState('all');\n\n  if (tasks.length === 0) {\n    return <p>No tasks.</p>;\n  }\n\n  return <p>{filter}: {tasks.length} tasks</p>;\n}", 'Hooks before the early return')}`, `<ul><li>Not inside conditions or loops.</li><li>Not inside event handlers or nested functions.</li><li>Not after a conditional early return.</li><li>Hooks must run in React components or custom Hooks.</li></ul>`) + callout('These are the rules for useState and the conventional Hooks in this lesson. The separate React use API has different conditional-call rules.', true),
+                notes: '2 minutes. React associates Hook state with call order. Focus on useState, not the advanced use API. Unused setters in this teaching fragment would be removed or used in the full app; the snippet highlights ordering.'
+            },
+            {
+                section: '04 / Events', title: 'Pass the function. Call it on interaction.',
+                lead: 'Event props describe what should run later.',
+                body: columns(`${code("<button onClick={handlePractice}>\n  Practice\n</button>\n\n<button onClick={() => onDelete(task.id)}>\n  Delete\n</button>", 'Pass a handler or a function wrapping arguments')}`, `${code("<button onClick={handlePractice()}>\n  Practice\n</button>", 'Incorrect for an ordinary event handler')}${callout('Calling the handler while rendering can trigger an update loop. The event prop needs a function to call later.', true)}`) + `<p class="rule">For forms, <code>event.preventDefault()</code> prevents the browser’s default submission navigation. It does not stop event propagation.</p>`,
+                notes: '2 minutes. Ask why parentheses appear inside the arrow callback but not directly in the event prop. Explain type="button" for non-submit controls inside forms. Default form buttons submit, so explicit types avoid accidental submissions.'
+            },
+            {
+                section: '04 / Controlled forms', title: 'State is the source of input truth',
+                lead: 'The input displays state; user input updates that state.',
+                body: columns(`${code("const [newTitle, setNewTitle] = useState('');\n\n<input\n  value={newTitle}\n  onChange={event => setNewTitle(event.target.value)}\n/>\n\n<input\n  type=\"checkbox\"\n  checked={task.completed}\n  onChange={() => onToggle(task.id)}\n/>")}`, flow([['State', 'Provides value or checked.'], ['Input', 'The user types or checks.'], ['Handler', 'Requests a state update.']])) + callout('Use labels for inputs. Validate trimmed titles on submit; required alone does not reject whitespace.'),
+                notes: '3 minutes. Show how value without an updating onChange locks the input. Initialize text state to an empty string, not undefined, to avoid switching between controlled and uncontrolled modes. A native checkbox remains keyboard accessible.'
+            },
+            {
+                section: '05 / Immutable updates', title: 'Replace state. Do not mutate it.',
+                lead: 'New arrays and objects make the next state explicit.',
+                body: code("// Add: new array\nsetTasks(previous => [...previous, newTask]);\n\n// Toggle: new array, new object for the changed task\nsetTasks(previous => previous.map(task =>\n  task.id === taskId\n    ? { ...task, completed: !task.completed }\n    : task\n));\n\n// Delete: new array without the matching ID\nsetTasks(previous => previous.filter(task => task.id !== taskId));") + callout('Avoid tasks.push(...) and direct task.completed assignments. Spread is shallow: copy each nested level you actually change.', true),
+                notes: '3 minutes. Unchanged task objects can be reused. map returns a new array and object spread replaces the matching task. React can skip an update when the state is the same reference, so mutation plus returning the same array is incorrect.'
+            },
+            {
+                section: '05 / Lists and identity', title: 'Keys tell React which item is which',
+                lead: 'Identity must remain stable when rows are added, removed, or reordered.',
+                body: columns(`${code("{tasks.map(task => (\n  <TaskItem\n    key={task.id}\n    task={task}\n    onToggle={handleToggleTask}\n  />\n))}\n\n// Generate once, when adding a task:\nconst newTask = {\n  id: crypto.randomUUID(),\n  title,\n  completed: false,\n};")}`, `<ul><li>Keys are unique among siblings, not necessarily across the entire app.</li><li>A stored ID stays with the same task.</li><li>Indexes can attach state to the wrong row after deletion or reordering.</li><li>Random keys during rendering reset identity.</li><li><code>key</code> is not a normal prop; pass the ID separately if needed.</li></ul>`),
+                notes: '3 minutes. Imagine editable task rows: deleting the first row must not move its input state to another task. Stable keys plus component type preserve identity within the parent. crypto.randomUUID works in modern browsers on localhost or HTTPS; create IDs outside pure updater functions.'
+            },
+            {
+                section: '05 / Conditional and derived UI', title: 'Calculate what you can calculate',
+                lead: 'Store the source data and user choices. Derive counts and filtered views.',
+                body: columns(`${code("const remainingCount = tasks.filter(\n  task => !task.completed\n).length;\n\nconst visibleTasks = tasks.filter(task => {\n  if (filter === 'active') return !task.completed;\n  if (filter === 'completed') return task.completed;\n  return true;\n});")}`, `${code("{visibleTasks.length === 0 ? (\n  <p>No tasks in this view.</p>\n) : (\n  <TaskList tasks={visibleTasks} />\n)}\n\n{sessions >= 3 && <p>Goal reached!</p>}")}`) + callout('Do not keep remainingCount and visibleTasks in separate state. Do not add an effect just to recalculate them.'),
+                notes: '3 minutes. Filter state is stored because it represents the user’s choice; visibleTasks is derived. Count remaining across all tasks, not just the visible subset. Note the && pitfall: count && JSX can display 0; use count > 0 when that is the condition.'
+            },
+            {
+                section: '06 / Shared state', title: 'Lift state to the common owner',
+                lead: 'Data flows down. Callbacks let children request changes.',
+                body: columns(tree('App: tasks state', 'List: task props', ['TaskItem + callback', 'TaskItem + callback']), `<ol><li>A child calls <code>onToggle(task.id)</code>.</li><li>The parent’s handler receives the ID.</li><li>The parent updates its task state.</li><li>New props update the row, count, and filtered view.</li></ol>${code('<TaskItem\n  task={task}\n  onToggle={handleToggleTask}\n  onDelete={handleDeleteTask}\n/>')}`) + callout('Independent course cards own their own counters. A task list, toolbar, and count need a shared owner.'),
+                notes: '3 minutes. The tree labels describe a possible extraction. The guide’s final version renders TaskItem directly from App and does not require a separate TaskList component. State belongs at the nearest common parent that needs it, not automatically at the application root.'
+            },
+            {
+                section: '06 / Effects', title: 'Effects synchronize external systems',
+                lead: 'Use an effect for a side effect caused by rendering, not for ordinary calculations.',
+                body: columns(`${code("useEffect(() => {\n  localStorage.setItem(\n    'tasks',\n    JSON.stringify(tasks)\n  );\n}, [tasks]);", 'Optional next lesson: saving state to storage')}`, `<ul><li>Derived count? Calculate during render.</li><li>User clicked Add? Use the event handler.</li><li>Synchronizing storage or a subscription? An effect may be appropriate.</li><li>Subscriptions need cleanup; dependencies must match reactive values used.</li></ul>`) + callout('This saving-only snippet is not complete persistence. Loading, shape validation, malformed JSON, and storage errors belong in the next lesson.', true),
+                notes: '2 minutes. Import useEffect when implementing it. Explain lazy initialization for reading saved state in a future lesson; saving sample state before loading can overwrite existing storage. Effects run after a commit, but do not promise they always run after browser paint. Effects that connect to systems must disconnect in cleanup.'
+            },
+            {
+                section: '06 / Architecture', title: 'The task manager: three sources of state',
+                lead: 'Everything else can be derived from these values.',
+                body: `<table class="term-table"><tr><th>State</th><th>Purpose</th><th>Updated by</th></tr><tr><td><code>tasks</code></td><td>Array of { id, title, completed }</td><td>Add, toggle, delete handlers</td></tr><tr><td><code>newTitle</code></td><td>Controlled form text</td><td>Input change and successful submit</td></tr><tr><td><code>filter</code></td><td>All / Active / Completed</td><td>Select change</td></tr></table>` + flow([['Render', 'Sample data and a reusable row.'], ['Interact', 'Controlled form, add, toggle, delete.'], ['Derive', 'Visible tasks and remaining count.'], ['Verify', 'Empty states, keyboard, mobile, build.']]) + callout('Now move to Section 4 of docs/class-guides/CLASS_GUIDE.md: eight cumulative stages, 125 minutes of live coding and practice.'),
+                notes: '2 minutes. Ask students to predict where each handler belongs. Keep TaskItem read-only, store IDs when creating tasks, and use functional updates. Refresh resets sample data in the baseline app: persistence is intentionally not implemented.'
+            },
+            {
+                section: '06 / Check your model', title: 'Explain it before you code it',
+                lead: 'Use these questions as a class discussion or a quick exit check.',
+                body: `${question('1. Does every component render cause a DOM change?', 'No. React calculates the next output; the commit applies necessary changes. The new output may be unchanged.')}${question('2. Why can duplicate task titles still be safe?', 'Identity comes from stable unique IDs, not the title. Toggle and delete handlers target IDs.')}${question('3. Why does a completed task disappear in Active view?', 'The task remains in source state, but the derived filter excludes it. Switching to Completed reveals it.')}${question('4. Which is props, state, or derived data?', 'Course title received from a parent: props. Selected filter: state. Remaining count: derived data.')}`,
+                notes: '4 minutes. Ask for reasons, not just labels. Invite a student to trace a checkbox click through the entire render cycle. Follow the guide’s assignment with task editing and Clear completed, maintaining stable IDs and correct filters.'
+            },
+            {
+                section: '07 / Reference', title: 'Keep the model close',
+                lead: 'Components describe UI. Props supply inputs. State drives change.',
+                body: `<div class="formula">Trigger &rarr; render &rarr; commit</div><div class="columns equal"><div><h2>Classroom guide</h2><p><a href="../docs/class-guides/CLASS_GUIDE.md">docs/class-guides/CLASS_GUIDE.md</a></p><p>Setup, course counters, the staged task manager, verification, and the independent assignment.</p></div><div><h2>Official references</h2><ul><li><a href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">React: Learn</a></li><li><a href="https://react.dev/learn/render-and-commit" target="_blank" rel="noopener noreferrer">Render and commit</a></li><li><a href="https://react.dev/reference/react-dom/client/createRoot" target="_blank" rel="noopener noreferrer">createRoot</a></li><li><a href="https://react.dev/reference/react/useState" target="_blank" rel="noopener noreferrer">useState</a></li><li><a href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">Vite guide</a></li></ul></div></div>`,
+                notes: '1 minute. Use official documentation for deeper questions. The guide link is a local Markdown reference and may display or download depending on the browser. The presentation is standalone and does not alter the React app.'
+            }
+        ];
+
+        const stage = document.getElementById('stage');
+        const dialog = document.getElementById('overview-dialog');
+        let current = 0;
+        let showNotes = false;
+        let counter = 0;
+        let completed = false;
+        const slideMarkup = slide => `<article class="slide"><p class="eyebrow">${slide.section}</p><h1>${slide.title}</h1><p class="lead">${slide.lead}</p>${slide.body}</article>`;
+
+        function render() {
+            stage.innerHTML = slideMarkup(slides[current]);
+            document.getElementById('slide-name').textContent = slides[current].title;
+            document.getElementById('page-number').textContent = `${current + 1} / ${slides.length}`;
+            document.getElementById('previous').disabled = current === 0;
+            document.getElementById('next').disabled = current === slides.length - 1;
+            document.getElementById('notes-content').textContent = slides[current].notes;
+            document.getElementById('notes').hidden = !showNotes;
+            document.getElementById('progress').setAttribute('aria-valuemax', slides.length);
+            document.getElementById('progress').setAttribute('aria-valuenow', current + 1);
+            document.getElementById('progress-fill').style.width = `${(current + 1) / slides.length * 100}%`;
+            document.title = `${current + 1}. ${slides[current].title} | React Foundations`;
+            counter = 0;
+            completed = false;
+        }
+
+        function goTo(index) {
+            const target = Math.max(0, Math.min(slides.length - 1, index));
+            if (target === current) return;
+            current = target;
+            history.replaceState(null, '', `#slide-${current + 1}`);
+            render();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function readHash() {
+            const match = location.hash.match(/^#slide-(\d+)$/);
+            current = match ? Math.max(0, Math.min(slides.length - 1, Number(match[1]) - 1)) : 0;
+            render();
+        }
+
+        function toggleNotes() {
+            showNotes = !showNotes;
+            document.getElementById('notes-toggle').setAttribute('aria-pressed', String(showNotes));
+            document.getElementById('notes').hidden = !showNotes;
+        }
+
+        function showOverview() {
+            document.getElementById('slide-index').innerHTML = slides.map((slide, index) => `<button data-slide="${index}" aria-current="${index === current}"><b>${String(index + 1).padStart(2, '0')}</b><span>${slide.title}</span></button>`).join('');
+            dialog.showModal();
+            dialog.querySelector('[aria-current="true"]').focus();
+        }
+
+        async function toggleFullscreen() {
+            try {
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else await document.documentElement.requestFullscreen();
+            } catch {
+                document.getElementById('fullscreen').title = 'Fullscreen unavailable in this browser; use the browser fullscreen command';
+            }
+        }
+
+        document.getElementById('previous').addEventListener('click', () => goTo(current - 1));
+        document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+        document.getElementById('notes-toggle').addEventListener('click', toggleNotes);
+        document.getElementById('overview').addEventListener('click', showOverview);
+        document.getElementById('close-overview').addEventListener('click', () => dialog.close());
+        document.getElementById('fullscreen').addEventListener('click', toggleFullscreen);
+        document.getElementById('print').addEventListener('click', () => window.print());
+        document.addEventListener('fullscreenchange', () => {
+            const active = Boolean(document.fullscreenElement);
+            document.getElementById('fullscreen').setAttribute('aria-pressed', String(active));
+            document.getElementById('fullscreen').title = active ? 'Exit fullscreen' : 'Fullscreen';
+        });
+        dialog.addEventListener('click', event => {
+            const target = event.target.closest('[data-slide]');
+            if (!target) return;
+            goTo(Number(target.dataset.slide));
+            dialog.close();
+        });
+        document.addEventListener('keydown', event => {
+            if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+            if ((event.key === ' ' || event.key === 'Enter') && event.target.closest('button, summary, a')) return;
+            if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); goTo(current + 1); }
+            else if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); goTo(current - 1); }
+            else if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+            else if (event.key === 'End') { event.preventDefault(); goTo(slides.length - 1); }
+            else if (event.key.toLowerCase() === 'n') toggleNotes();
+            else if (event.key.toLowerCase() === 'o') showOverview();
+            else if (event.key.toLowerCase() === 'f') toggleFullscreen();
+        });
+        stage.addEventListener('click', event => {
+            const action = event.target.closest('[data-action]')?.dataset.action;
+            if (!action) return;
+            if (action === 'dom-toggle') {
+                completed = !completed;
+                stage.querySelector('[data-dom-state]').textContent = completed ? 'completed' : 'active';
+                stage.querySelector('[data-dom-remaining]').textContent = completed ? '0' : '1';
+                stage.querySelector('[data-dom-task]').classList.add('changed');
+                stage.querySelector('[data-dom-count]').classList.add('changed');
+                stage.querySelector('[data-dom-message]').textContent = 'Status and count changed. Heading unchanged.';
+                return;
+            }
+            const snapshot = counter;
+            if (action === 'replace') counter = snapshot + 1;
+            if (action === 'update') counter = [1, 2, 3].reduce(previous => previous + 1, snapshot);
+            if (action === 'reset') counter = 0;
+            stage.querySelector('[data-counter]').textContent = counter;
+            stage.querySelector('[data-counter-message]').textContent = action === 'reset' ? 'Reset to 0.' : `Snapshot: ${snapshot}. Next state: ${counter}.`;
+        });
+        function preparePrint() {
+            document.getElementById('print-deck').innerHTML = slides.map(slideMarkup).join('');
+            document.querySelectorAll('#print-deck details').forEach(detail => { detail.open = true; });
+        }
+        window.addEventListener('beforeprint', preparePrint);
+        window.addEventListener('afterprint', () => { document.getElementById('print-deck').innerHTML = ''; });
+        window.addEventListener('hashchange', readHash);
+        readHash();
+    </script>
+</body>
+
+</html>
